@@ -115,6 +115,8 @@
 - title: Professional Service
   type: time_table
   contents:
+    - title: Program Committee, International Conference on Cooperative and Human Aspects of Software Engineering (CHASE)
+      year: Nov 2026
     - title: Reviewer, IEEE Transactions on Reliability
       year: Apr 2025
     - title: Reviewer, ACM Transactions on Software Engineering and Methodology (TOSEM)
