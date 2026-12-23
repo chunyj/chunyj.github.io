@@ -5,3 +5,7 @@
 "arXiv":
   url: https://arxiv.org
   color: "#b31b1b"
+
+"EMSE":
+  url: https://link.springer.com/journal/10664
+  color: "#00725c"
