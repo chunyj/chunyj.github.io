@@ -1,154 +1,147 @@
 - title: General Information
   type: map
   contents:
-    - name: Full Name
-      value: Yong Jin (Jina) Chun
-    - name: Email
-      value: chunyj@uci.edu
-    - name: Location
-      value: Irvine, California, US
-
+  - name: Full Name
+    value: Yong Jin (Jina) Chun
+  - name: Email
+    value: chunyj@uci.edu
+  - name: Location
+    value: Irvine, California, US
 - title: Education
   type: time_table
   contents:
-    - title: Ph.D. in Software Engineering
-      institution: University of California, Irvine
-      year: Present
-      items:
-        - "Advisor: Professor Iftekhar Ahmed"
-        - "GPA: 4.0/4.0"
-    - title: M.S. in Software Engineering
-      institution: University of California, Irvine
-      year: Sept 2025
-      items:
-        - "Advisor: Professor Iftekhar Ahmed"
-        - "GPA: 4.0/4.0"
-        - "Dissertation: Multi-Agent Debate for Advancing Agentic Software Development"
-    - title: B.S. in Computer Science
-      institution: Boston University
-      year: May 2021
-      items:
-        - "Cum Laude; Dean’s Honor List"
-        - "GPA: 3.6/4.0"
-
+  - title: PhD in Software Engineering
+    year: Sept 2022 - Current
+    institution: University of California, Irvine
+    items:
+    - 'Advisor: Professor Iftekhar Ahmed · GPA: 4.0/4.0'
+  - title: MS in Software Engineering
+    year: Sept 2022 - Sept 2025
+    institution: University of California, Irvine
+    items:
+    - 'Advisor: Professor Iftekhar Ahmed · GPA: 4.0/4.0'
+    - 'Dissertation: Multi-Agent Debate for Advancing Agentic Software Development'
+  - title: BS in Computer Science
+    year: Aug 2017 - May 2021
+    institution: Boston University
+    items:
+    - 'Cum Laude, Dean’s Honor List · GPA: 3.6/4.0'
 - title: Experience
   type: time_table
   contents:
-    - title: PhD Research Intern
-      institution: Microsoft Research, Redmond, WA
-      year: June – Sept 2026
-      items:
-        - "Mentors: Christian Bird, Carmen Badea"
-        - "Designed a working-knowledge memory system that integrates across agent sessions to enable contextual retrieval throughout the development lifecycle."
-        - "Explored indexing, retrieval, and privacy-aware redaction strategies to strengthen agent-assisted software engineering workflows."
-    - title: Research Assistant
-      institution: STAIRS Lab, University of California, Irvine
-      year: Present
-      items:
-        - "Led research projects and publications on Agentic AI and multi-agent systems, focusing on agent collaboration, communication, and reasoning."
-        - "Developed and evaluated multi-agent debate frameworks to analyze agent interactions and improve LLM performance across software engineering tasks."
-        - "Investigated communication and information exchange in multi-agent systems, characterizing how agents share and use information during collaborative problem solving."
-        - "Conducted large-scale empirical analyses of prompting techniques across diverse software engineering tasks to identify factors influencing LLM effectiveness."
-    - title: Data Science Intern
-      institution: Orion Health, Auckland, New Zealand
-      year: Jan – Apr 2020
-      items:
-        - "Analyzed data annotation strategies to improve accuracy and efficiency in clinical data processing."
-        - "Built an NLP-based annotation tool for clinical data."
-    - title: Software Engineering Intern
-      institution: Parasoft Southeast Asia, Singapore
-      year: Jun – Aug 2019
-      items:
-        - "Investigated automated software testing products to identify software quality issues."
-        - "Designed and implemented UI improvements based on findings."
-
+  - title: PhD Research Intern
+    year: June 2026 – Sept 2026
+    institution: 'Microsoft Research, Mentors: Christian Bird, Carmen Badea · Redmond, Washington'
+    items:
+    - Designed a working-knowledge memory system that integrates across agent sessions to enable contextual retrieval throughout the development lifecycle.
+    - Explored indexing, retrieval, and privacy-aware redaction strategies to strengthen agent-assisted software engineering workflows.
+  - title: Research Assistant
+    year: Sept 2022 – Current
+    institution: STAIRS Lab · University of California, Irvine
+    items:
+    - Led research projects and publications on Agentic AI and multi-agent systems, focusing on agent collaboration, communication, and reasoning.
+    - Developed and evaluated multi-agent debate frameworks to analyze agent interactions and improve LLM performance across software engineering tasks.
+    - Investigated communication and information exchange in multi-agent systems, characterizing how agents share and use information during collaborative problem
+      solving.
+    - Conducted large-scale empirical analyses of prompting techniques across diverse software engineering tasks to identify factors influencing LLM effectiveness.
+  - title: Data Science Intern
+    year: Jan 2020 – Apr 2020
+    institution: Orion Health · Auckland, New Zealand
+    items:
+    - Analyzed data annotation strategies to enhance accuracy and efficiency in clinical data processing.
+    - Developed a Natural Language Processing (NLP)-based annotation tool for clinical data.
+  - title: Software Engineering Intern
+    year: Jun 2019 – Aug 2019
+    institution: Parasoft Southeast Asia · Singapore
+    items:
+    - Investigated the company’s automated software testing product to identify software quality issues.
+    - Designed and developed a user interface improvement based on the findings.
 - title: Skills
   type: nested_list
   contents:
-    - title: Research
-      items:
-        - "NLP, Large Language Models, Multi-Agent Systems, Agentic Memory Systems, Fine-tuning, Prompt Engineering, Model Training"
-        - "Model Context Protocol (MCP), Retrieval-Augmented Generation (RAG), Context Engineering"
-        - "Developer Productivity Tools, Software Development Lifecycle (SDLC)"
-        - "Software Testing (JUnit, PyTest)"
-        - "Machine Learning, Neural Networks"
-        - "Dataset Curation & Labeling, Topic Modeling"
-        - "Literature Review, Empirical Research, Qualitative & Statistical Analysis, Human Subjects Research"
-    - title: Programming & Frameworks
-      items:
-        - "Java, Python, JavaScript, TypeScript, Node.js, HTML/CSS, Django, React, Bootstrap"
-    - title: ML/AI Frameworks
-      items:
-        - "PyTorch, TensorFlow, LangChain, scikit-learn, Hugging Face Transformers, OpenAI API"
-    - title: Data Analysis
-      items:
-        - "Pandas, NumPy, Matplotlib, Seaborn, SQL, Data Visualization"
-    - title: Tools & Platforms
-      items:
-        - "Git, GitHub, Docker, Heroku, Linux, VS Code, Jupyter, Conda, Bash"
-
+  - title: Research Skills
+    items:
+    - Natural Language Processing, Large Language Models, Multi-Agent Systems, Agentic Memory Systems, Model Context Protocol (MCP), Retrieval-Augmented Generation
+      (RAG), Context Engineering, Developer Productivity Tools, Software Development Lifecycle (SDLC), Fine-tuning, Software Testing (JUnit, PyTest), Prompt Engineering,
+      Model Training, Machine Learning, Dataset Curation and Labeling, Literature Review, Empirical Research, Qualitative and Statistical Analysis, Human Subjects
+      Research
+  - title: Programming Languages and Frameworks
+    items:
+    - Java, Python, JavaScript, TypeScript, Node.js, HTML, CSS, Django, React, Bootstrap
+  - title: Machine Learning and AI Frameworks
+    items:
+    - PyTorch, TensorFlow, LangChain, scikit-learn, Hugging Face Transformers, OpenAI API
+  - title: Data Analysis
+    items:
+    - Pandas, NumPy, Matplotlib, Seaborn, SQL, Data Visualization
+  - title: Developer Tools and Platforms
+    items:
+    - Git, GitHub, Docker, Heroku, Linux, VS Code, Jupyter Notebook, Conda, Bash
 - title: Projects
   type: time_table
   contents:
-    - title: "AI-Driven Mental Health Counseling"
-      items:
-        - "Investigated whether open-source LLMs can replicate human counselor linguistic patterns."
-        - "Applied multiple NLP techniques to compare AI vs. human counseling responses."
-      linkitems:
-        - link: https://github.com/jina-chun/cs272_finalproject
-          linkname: GitHub
-    - title: "Culture Explorer — Responsive Web Platform for Cultural Discovery"
-      items:
-        - "Built a responsive website showcasing global destinations and cultural experiences."
-        - "Implemented interactive gallery and destination pages optimized for responsiveness and usability."
-      linkitems:
-        - link: https://github.com/jina-chun/project-culture_explorer
-          linkname: GitHub
-    - title: "DineLog — Interactive Food Review & Sharing Web Platform"
-      linkitems:
-        - link: https://github.com/jina-chun/project-eatNwrite
-          linkname: GitHub
-      items:
-        - "Developed a full-stack Django application with authentication, CRUD, and media uploads."
-        - "Packaged Heroku-ready configuration; includes demonstration video."
-
+  - title: AI-Driven Mental Health Counseling
+    items:
+    - Investigated whether open-source LLMs can replicate human counselor linguistic patterns.
+    - Applied various Natural Language Processing techniques to compare AI- and human-generated counseling responses.
+    linkitems:
+    - link: https://github.com/jina-chun/cs272_finalproject/blob/main/Team_JSJ_FinalProject.pdf
+      linkname: GitHub
+  - title: 'Culture Explorer: Responsive Web Platform for Cultural Discovery'
+    items:
+    - Developed a responsive website showcasing global destinations and cultural experiences.
+    - Designed and deployed interactive gallery and destination pages optimized for responsiveness, usability, and cross-browser performance.
+    linkitems:
+    - link: https://github.com/jina-chun/project-culture_explorer
+      linkname: GitHub
+  - title: 'DineLog: Interactive Food Review and Sharing Web Platform'
+    items:
+    - Built a full-stack Django application supporting user registration, page creation, quote posting, and media uploads.
+    - Implemented modular apps with authentication, CRUD functionality, and Heroku-ready configuration. (Demonstration Video)
+    linkitems:
+    - link: https://github.com/jina-chun/project-eatNwrite
+      linkname: GitHub
+    - link: https://www.youtube.com/watch?v=UHW4ZC3F68c
+      linkname: Demo
 - title: Professional Service
   type: time_table
   contents:
-    - title: Program Committee, International Conference on Cooperative and Human Aspects of Software Engineering (CHASE)
-      year: Nov 2026
-    - title: Reviewer, IEEE Transactions on Reliability
-      year: Apr 2025
-    - title: Reviewer, ACM Transactions on Software Engineering and Methodology (TOSEM)
-      year: Apr 2024
-    - title: Reviewer, Empirical Software Engineering (EMSE)
-      year: Jul 2025
-
+  - title: Reviewer, IEEE Transactions on Reliability
+    year: April 2025
+  - title: Reviewer, ACM Transactions on Software Engineering and Methodology (TOSEM)
+    year: April 2024
+  - title: Reviewer, ACM Empirical Software Engineering
+    year: July 2025
+  - title: Program Committee, Cooperative and Human Aspects of Software Engineering (CHASE)
+    year: Nov 2026
 - title: Awards and Honors
   type: time_table
   contents:
-    - title: Chair’s Award
-      institution: Donald Bren School of ICS, University of California, Irvine
-      year: Sept 2023
-      items:
-        - "Awarded upon admission to the Ph.D. program in recognition of exceptional potential for research contributions."
-    - title: Cum Laude
-      institution: Boston University, College of Arts & Sciences
-      year: Jun 2021
-    - title: Dean’s List
-      institution: Boston University, College of Arts & Sciences
-      year: 2017 – 2021
-
-
+  - title: Chair’s Award
+    year: Sept 2023
+    institution: Donald Bren School of Information and Computer Sciences, University of California, Irvine
+    items:
+    - Received upon admission to the Ph.D. program and granted in recognition of exceptional potential to make significant research contributions to the Informatics
+      community.
+  - title: Cum Laude
+    year: June 2021
+    institution: Boston University, College of Arts &amp; Sciences
+    items:
+    - Awarded upon graduation in recognition of consistent academic excellence and distinguished achievement throughout undergraduate study.
+  - title: Dean’s List
+    year: August 2018- June 2021
+    institution: Boston University, College of Arts &amp; Sciences
+    items:
+    - Received each semester throughout four years of study in recognition of consistent academic excellence and outstanding scholastic achievement.
 - title: Mentorship
   type: time_table
   contents:
-    - title: Mentor, ICS Honors Program
-      institution: University of California, Irvine
-      year: 2023 – Ongoing
-    - title: Mentor, Graduate International Connection Program
-      institution: University of California, Irvine
-      year: 2023 – Ongoing
-    - title: International Peer Mentor Program
-      institution: Boston University
-      year: 2017 – 2021
+  - title: Mentor, ICS Honors Program
+    year: July 2023 - Ongoing
+    institution: University of California, Irvine
+  - title: Mentor, Graduate International Connection Program
+    year: March 2023 - Ongoing
+    institution: University of California, Irvine
+  - title: International Peer Mentor Program
+    year: Aug 2017 - June 2021
+    institution: Boston University
