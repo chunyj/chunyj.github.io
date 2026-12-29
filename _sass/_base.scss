@@ -536,6 +536,39 @@ footer.sticky-bottom {
   transform: translateX(-15px) translateY(-5px);
 }
 
+// Allow the full date badge to determine the width of its column.
+.cv .list-group-item > .row {
+  > .col-md-2 {
+    flex: 0 0 100%;
+    width: auto !important;
+    max-width: 100%;
+  }
+
+  > .col-md-10 {
+    flex: 1 1 100%;
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  @media (min-width: 768px) {
+    > .col-md-2 {
+      flex: 0 0 10.75rem;
+      padding-right: 0;
+    }
+
+    > .col-md-10 {
+      flex: 1 1 16rem;
+      padding-left: 0;
+    }
+  }
+
+  .table-cv .badge {
+    white-space: normal;
+    line-height: 1.35;
+  }
+}
+
 // Repositories
 
 @media (min-width: 768px) {
@@ -714,7 +747,7 @@ footer.sticky-bottom {
   }
 
   h2.bibliography {
-    color: var(--global-divider-color);
+    color: var(--global-text-color);
     border-top: 1px solid var(--global-divider-color);
     padding-top: 1rem;
     margin-top: 2rem;
