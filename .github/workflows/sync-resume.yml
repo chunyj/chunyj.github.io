@@ -43,6 +43,7 @@ jobs:
           pdftotext -layout "$base.pdf" "$base.txt"
           /usr/bin/python3 scripts/resume/test_resume.py "$base.tex" "$base.txt"
           /usr/bin/python3 scripts/resume/resume.py "$base.tex" "$base.txt"
+          /usr/bin/python3 scripts/resume/publications.py "$base.tex"
           cp "$base.pdf" assets/pdf/resume.pdf
       - name: Publish verified changes
         env:
@@ -50,7 +51,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add assets/pdf/resume.pdf _data/cv.yml
+          git add assets/pdf/resume.pdf _data/cv.yml _bibliography/papers.bib
           if ! git diff --cached --quiet; then
             git commit -m 'Refresh verified resume and online CV'
             # Replay only our generated commit over unrelated site updates.
