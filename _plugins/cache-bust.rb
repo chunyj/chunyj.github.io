@@ -20,8 +20,11 @@ module Jekyll
       private
 
       def directory_files_content
-        target_path = File.join(directory, '**', '*')
-        Dir[target_path].map{|f| File.read(f) unless File.directory?(f) }.join
+        files = Dir[File.join(directory, '**', '*')].select { |f| File.file?(f) }.sort
+        # An empty match would give every build the same digest, so stale CSS would never be refreshed.
+        raise "Cache busting found no files in '#{directory}'" if files.empty?
+
+        files.map { |f| File.binread(f) }.join
       end
 
       def file_content
@@ -43,7 +46,7 @@ module Jekyll
     end
 
     def bust_css_cache(file_name)
-      CacheDigester.new(file_name: file_name, directory: 'assets/_sass').digest!
+      CacheDigester.new(file_name: file_name, directory: '_sass').digest!
     end
   end
 end
