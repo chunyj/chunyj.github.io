@@ -1,45 +1,60 @@
-name: Sync resume PDF from Overleaf
-
+name: Sync resume PDF and CV from Overleaf
 on:
   schedule:
-    - cron: "0 13 1 1,7 *" # Jan 1 and Jul 1, 13:00 UTC (every 6 months)
-  workflow_dispatch: {}
-
+    - cron: "23 15 * * *"
+  workflow_dispatch:
+concurrency:
+  group: sync-resume
+  cancel-in-progress: false
+permissions:
+  contents: write
+  actions: write
 jobs:
   sync:
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-      pull-requests: write
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
     steps:
-      - name: Checkout site repo 🛎️
-        uses: actions/checkout@v4
-
-      - name: Clone Overleaf project 📥
+      - uses: actions/checkout@v4
+      - name: Read only the two resume files into a temporary directory
         env:
           OVERLEAF_GIT_TOKEN: ${{ secrets.OVERLEAF_GIT_TOKEN }}
         run: |
-          git clone "https://git:${OVERLEAF_GIT_TOKEN}@git.overleaf.com/67037d852d13c6b46059eead" overleaf-resume
-
-      - name: Compile resume PDF 🖨️
-        uses: xu-cheng/latex-action@v3
-        with:
-          root_file: resume.tex
-          working_directory: overleaf-resume
-
-      - name: Copy compiled PDF into site ✂️
-        run: cp overleaf-resume/resume.pdf assets/pdf/resume.pdf
-
-      - name: Create pull request if resume changed 📬
-        uses: peter-evans/create-pull-request@v6
-        with:
-          commit-message: "Update resume.pdf from Overleaf"
-          title: "Resume updated from Overleaf"
-          body: |
-            Automated sync pulled the latest source from Overleaf and recompiled the resume PDF.
-
-            This only updates `assets/pdf/resume.pdf`. If the content changed
-            (new job, new publication, new award), remember to also update
-            `_data/cv.yml` by hand so the on-page CV matches.
-          branch: sync-resume
-          add-paths: assets/pdf/resume.pdf
+          test -n "$OVERLEAF_GIT_TOKEN" || { echo "::error::Set OVERLEAF_GIT_TOKEN in Actions secrets"; exit 1; }
+          cd "$RUNNER_TEMP"
+          git -c credential.helper='!f() { echo username=git; echo "password=$OVERLEAF_GIT_TOKEN"; }; f' \
+            clone --quiet --no-checkout https://git.overleaf.com/67037d852d13c6b46059eead source
+          mkdir build
+          git -C source show HEAD:resume.tex > build/resume.tex
+          git -C source show HEAD:resume.cls > build/resume.cls
+          git -C source log -1 --format=%ct > build/epoch
+      - name: Compile in an isolated directory without network access
+        run: |
+          cd "$RUNNER_TEMP/build"
+          docker run --rm --network none --user "$(id -u):$(id -g)" \
+            -v "$PWD:/build" -w /build -e HOME=/build -e SOURCE_DATE_EPOCH="$(cat epoch)" \
+            -e FORCE_SOURCE_DATE=1 texlive/texlive:latest \
+            sh -ec 'for pass in 1 2; do pdflatex -no-shell-escape -interaction=batchmode -halt-on-error resume.tex; done'
+      - name: Test the PDF and generate the online CV
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y poppler-utils python3-yaml
+          base="$RUNNER_TEMP/build/resume"
+          pdftotext -layout "$base.pdf" "$base.txt"
+          /usr/bin/python3 scripts/resume/test_resume.py "$base.tex" "$base.txt"
+          /usr/bin/python3 scripts/resume/resume.py "$base.tex" "$base.txt"
+          cp "$base.pdf" assets/pdf/resume.pdf
+      - name: Publish verified changes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add assets/pdf/resume.pdf _data/cv.yml
+          if ! git diff --cached --quiet; then
+            git commit -m 'Refresh verified resume and online CV'
+            git push origin HEAD:main
+          elif [ "$GITHUB_EVENT_NAME" != workflow_dispatch ]; then
+            exit 0
+          fi
+          gh workflow run deploy.yml --ref main
