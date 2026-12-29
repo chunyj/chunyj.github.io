@@ -1,26 +1,9 @@
 # Automated site updates
 
-Edit the résumé in Overleaf. Validated edits, including drafts, publish automatically to the public website. Use a separate Overleaf project for private drafts.
+Two GitHub Actions workflows keep this site's content fresh without manual editing.
+Both open a **pull request** for review — nothing is ever merged automatically.
 
-## Résumé and online CV
-
-[Sync resume PDF and CV from Overleaf](https://github.com/chunyj/chunyj.github.io/actions/workflows/sync-resume.yml) runs daily at 15:23 UTC. To publish sooner, open **Actions**, select that workflow, then choose **Run workflow** on **main**. After it succeeds, check **Deploy site** and **pages build and deployment**.
-
-- The workflow reads `resume.tex` and `resume.cls` from Overleaf using the existing `OVERLEAF_GIT_TOKEN` repository secret. If authentication fails, replace that secret with a Git token from Overleaf account settings.
-- The source stays on Overleaf. The workflow compiles with pdfLaTeX and checks extracted contact information, headings, keywords and text length. These tests cannot guarantee how a specific employer parses dates or job titles.
-- The public [PDF](https://chunyj.github.io/assets/pdf/resume.pdf) and [online CV](https://chunyj.github.io/cv/) are generated together. The web CV keeps its existing section structure and location. Its biography and the site's bibliography are independent. Edit experience, education, skills, projects, service, awards and mentorship in Overleaf because the workflow regenerates `_data/cv.yml`.
-- If you change the template, section names, or important keywords, review `scripts/resume/resume.py` and its tests. A failed check stops publication. Open the failed Actions job to see the step, then fix the input and run again.
-- For local checks, install PyYAML and Poppler, run `pdftotext -layout resume.pdf resume.txt`, then `python3 scripts/resume/test_resume.py resume.tex resume.txt` from the repository root.
-
-## Research metrics
-
-**Update research metrics** runs on Mondays at 16:43 UTC. The [publications page](https://chunyj.github.io/publications/) shows the provider and date. Metrics stay off the résumé.
-
-- By default the workflow queries Semantic Scholar author 2350512621.
-- To use Google Scholar profile 5xF9k-4AAAAJ, set the Actions repository secret `SERPAPI_KEY` to a SerpApi key, then run **Update research metrics**. This uses an external provider. Check your plan before enabling it.
-- A failed or malformed response leaves the last successful counts intact. Once Google Scholar is configured, losing the key stops the refresh to avoid silently changing sources.
-
-## Publications sync
+## 1. Publications sync (`sync-publications.yml`)
 
 - **What it does**: runs [scripts/sync_publications.py](scripts/sync_publications.py), which
   queries the Semantic Scholar API for this author's paper list and appends any papers not
@@ -32,4 +15,39 @@ Edit the résumé in Overleaf. Validated edits, including drafts, publish automa
   `assets/img/publication_preview/`, set `selected`, then remove `needs_review` before merging.
 - **Run manually**: `gh workflow run sync-publications.yml`
 
-Only the publications workflow requires permission for GitHub Actions to create pull requests. Review additions before merging. Maintain photos, coauthor links, and venue badges separately.
+## 2. Resume PDF sync (`sync-resume.yml`)
+
+- **What it does**: clones the Overleaf resume project via Overleaf's Git integration,
+  recompiles `resume.tex` with `resume.cls` using `latexmk`/`pdflatex`, and copies the result
+  into `assets/pdf/resume.pdf`.
+- **Schedule**: every January 1 and July 1 (~every 6 months). Can also be run manually.
+- **Setup required** (one-time):
+  1. In Overleaf: **Account Settings → Git Integration → "Get a Git authentication token"**.
+     This is a personal token, separate from your Overleaf login password.
+  2. In this GitHub repo: **Settings → Secrets and variables → Actions → New repository
+     secret**, name `OVERLEAF_GIT_TOKEN`, value = the token from step 1.
+  3. The Overleaf project ID is hardcoded in the workflow (from the project URL
+     `overleaf.com/project/<id>`). If the resume ever moves to a different Overleaf project,
+     update the ID in `.github/workflows/sync-resume.yml`.
+- **Important limitation**: this only syncs the **PDF file**. It does NOT touch
+  `_data/cv.yml` (the on-page `/cv` content) or `_bibliography/papers.bib`. If the resume's
+  actual content changed — new job, new award, new publication, retitled paper — those need to
+  be updated by hand (or by asking Claude to diff the new resume against `_data/cv.yml`).
+- **Run manually**: `gh workflow run sync-resume.yml`
+
+## One-time repo setting both workflows depend on
+
+Both workflows use `peter-evans/create-pull-request` to open PRs, which requires:
+**Settings → Actions → General → Workflow permissions → "Allow GitHub Actions to create and
+approve pull requests"** checked. This was enabled on 2026-09-08. If a future workflow run
+fails with `GitHub Actions is not permitted to create or approve pull requests`, that setting
+was toggled off again — re-enable it.
+
+## What's still manual
+
+- **CV content** (`_data/cv.yml`): job history, awards, skills, mentoring — no API for this,
+  ask Claude to sync it whenever the resume changes.
+- **Profile picture** (`assets/img/prof_pic.jpg`): swap the file whenever you have a new photo.
+- **Coauthor links** (`_data/coauthors.yml`) and **venue badges** (`_data/venues.yml`): add
+  entries here when a new frequent coauthor or publication venue shows up, so the
+  `/publications` page links/styles them correctly.
