@@ -26,6 +26,10 @@ jobs:
           git add _data/research_metrics.json
           if ! git diff --cached --quiet; then
             git commit -m 'Refresh research metrics'
+            # Replay only our generated commit over unrelated site updates.
+            # Conflicting edits stop the job without overwriting main.
+            git fetch --no-tags origin main
+            git rebase --onto FETCH_HEAD "$GITHUB_SHA"
             git push origin HEAD:main
           fi
           gh workflow run deploy.yml --ref main

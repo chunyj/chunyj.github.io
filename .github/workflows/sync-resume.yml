@@ -33,7 +33,7 @@ jobs:
           cd "$RUNNER_TEMP/build"
           docker run --rm --network none --user "$(id -u):$(id -g)" \
             -v "$PWD:/build" -w /build -e HOME=/build -e SOURCE_DATE_EPOCH="$(cat epoch)" \
-            -e FORCE_SOURCE_DATE=1 texlive/texlive:latest \
+            -e FORCE_SOURCE_DATE=1 texlive/texlive@sha256:f6230672f0f2dacc4d1a1393dfb6e70a43ee5713276d6863fb3f2197ac1ba1ef \
             sh -ec 'for pass in 1 2; do pdflatex -no-shell-escape -interaction=batchmode -halt-on-error resume.tex; done'
       - name: Test the PDF and generate the online CV
         run: |
@@ -53,6 +53,10 @@ jobs:
           git add assets/pdf/resume.pdf _data/cv.yml
           if ! git diff --cached --quiet; then
             git commit -m 'Refresh verified resume and online CV'
+            # Replay only our generated commit over unrelated site updates.
+            # Conflicting edits stop the job without overwriting main.
+            git fetch --no-tags origin main
+            git rebase --onto FETCH_HEAD "$GITHUB_SHA"
             git push origin HEAD:main
           elif [ "$GITHUB_EVENT_NAME" != workflow_dispatch ]; then
             exit 0
